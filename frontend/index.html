@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-LLM Gateway Dashboard</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+<div class="container">
+
+    <h2> Multi-LLM Gateway Dashboard</h2>
+
+    <textarea id="prompt" rows="4" placeholder="Enter your prompt..."></textarea>
+
+    <button onclick="generate()" id="generateBtn">
+        Generate
+        <span class="spinner" id="spinner">⏳</span>
+    </button>
+
+    <div class="section">
+        <h3>Response</h3>
+    
+        <div id="optimizationWarning" class="warning" style="display:none;">
+            ⚠️ Prompt was trimmed to reduce cost.
+        </div>
+    
+        <pre id="output"></pre>
+        <button onclick="copyResponse()">Copy Response</button>
+    </div>
+    
+
+    <div class="section grid">
+        <div class="card">
+            <h3>📊 Usage Stats</h3>
+            <pre id="stats"></pre>
+        </div>
+
+        <div class="card">
+            <h3>🩺 Provider Health</h3>
+            <pre id="health"></pre>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>📈 Provider Usage (Successful Requests)</h3>
+        <canvas id="usageChart"></canvas>
+    </div>
+
+    <div class="section">
+        <h3>📊 Provider Analytics</h3>
+        <div id="costBreakdown"></div>
+    </div>
+
+    <div class="section">
+        <h3>🕓 Last 5 Requests</h3>
+        <div id="history"></div>
+    </div>
+
+</div>
+
+<!-- External JS -->
+<script src="/static/script.js"></script>
+
+</body>
+</html>

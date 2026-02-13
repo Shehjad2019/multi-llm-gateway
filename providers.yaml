@@ -1,0 +1,12 @@
+providers:
+  - name: groq
+    model: llama-3.1-8b-instant
+    cost_per_1k_tokens: 0.000065
+    priority: 1
+    timeout: 10
+
+  - name: openai
+    model: gpt-3.5-turbo
+    cost_per_1k_tokens: 0.0015
+    priority: 2
+    timeout: 10
